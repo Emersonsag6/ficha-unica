@@ -1,4 +1,4 @@
-const C='ficha-unica-3.0.0-6616982e3f',L=["./","chaves.js","guia.html","privacidade.html","telas/1.webp","telas/2.webp","telas/3.webp","telas/4.webp","demografico-de-teste.xlsx","app.js","app.css","fonte.woff2","vendor/xlsx.js","app.webmanifest","icones/192.png","icones/512.png","icones/180.png","icones/mascara.png"];
+const C='ficha-unica-3.0.0-5fb6f91018',L=["./","chaves.js","guia.html","privacidade.html","telas/1.webp","telas/2.webp","telas/3.webp","telas/4.webp","demografico-de-teste.xlsx","app.js","app.css","fonte.woff2","vendor/xlsx.js","app.webmanifest","icones/192.png","icones/512.png","icones/180.png","icones/mascara.png"];
 const pega=u=>fetch(u,{cache:'reload'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.redirected?r.blob().then(b=>new Response(b,{status:200,headers:{'Content-Type':r.headers.get('Content-Type')||''}})):r});
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(L.map(u=>pega(u).then(r=>c.put(u,r)))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('ficha-unica-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
